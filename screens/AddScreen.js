@@ -12,16 +12,12 @@ const AddScreen = ({ categories, addTransaction, navigation }) => {
 
   const handleSubmit = (transactionData) => {
     addTransaction(transactionData);
-    Alert.alert(t("success"), t("transactionAdded"), [
-      {
-        text: t("addAnother"),
-        style: "cancel",
-      },
-      {
-        text: t("viewHome"),
-        onPress: () => navigation.navigate("Home"),
-      },
-    ]);
+    // Navigate to Home immediately
+    navigation.navigate("Home");
+    // Show success alert after navigation
+    setTimeout(() => {
+      Alert.alert(t("success"), t("transactionAdded"));
+    }, 100);
   };
 
   return (

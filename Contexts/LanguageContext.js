@@ -28,6 +28,8 @@ export const translations = {
     amount: "Amount",
     descriptionOptional: "Description (Optional)",
     saveTransaction: "Save Transaction",
+    placeholderIncome: "E.g., Monthly salary",
+    placeholderExpense: "E.g., Lunch at restaurant",
 
     // Analytics
     trackSpending: "Track your spending patterns",
@@ -134,6 +136,8 @@ export const translations = {
     amount: "금액",
     descriptionOptional: "설명 (선택사항)",
     saveTransaction: "거래 저장",
+    placeholderIncome: "예: 월급",
+    placeholderExpense: "예: 레스토랑에서 점심",
 
     // Analytics
     trackSpending: "지출 패턴 추적",
@@ -241,6 +245,8 @@ export const translations = {
     amount: "ပမာဏ",
     descriptionOptional: "အကြောင်းအရာ (မှတ်ချက်)",
     saveTransaction: "စာရင်း သိမ်းမည်",
+    placeholderIncome: "ဥပမာ: လစဉ် လစာ",
+    placeholderExpense: "ဥပမာ: စားသောက်ဆိုင်တွင် နေ့လည်စာ",
 
     // Analytics
     trackSpending: "သင်၏ အသုံးစရိတ် ပုံစံများကို ခြေရာခံမည်",
@@ -331,8 +337,8 @@ export const currencies = {
 };
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState("en");
-  const [currency, setCurrency] = useState("USD");
+  const [language, setLanguage] = useState("ko");
+  const [currency, setCurrency] = useState("KRW");
 
   const changeLanguage = (lang) => {
     setLanguage(lang);

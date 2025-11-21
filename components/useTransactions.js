@@ -1,9 +1,13 @@
 import { useState, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+const STORAGE_KEY = "@money_tracker_transactions";
 
 // Custom hook for managing transactions
 export const useTransactions = () => {
   const [transactions, setTransactions] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasLoadedInitialData, setHasLoadedInitialData] = useState(false);
 
   // Predefined categories
   const categories = {
@@ -20,16 +24,50 @@ export const useTransactions = () => {
     ],
   };
 
+  // Load transactions from storage on mount
+  useEffect(() => {
+    loadTransactions();
+  }, []);
+
+  // Save transactions to storage whenever they change (after initial load)
+  useEffect(() => {
+    if (hasLoadedInitialData) {
+      saveTransactions();
+    }
+  }, [transactions, hasLoadedInitialData]);
+
+  // Load transactions from AsyncStorage
+  const loadTransactions = async () => {
+    try {
+      const savedTransactions = await AsyncStorage.getItem(STORAGE_KEY);
+      if (savedTransactions !== null) {
+        setTransactions(JSON.parse(savedTransactions));
+      }
+    } catch (error) {
+      console.log("Error loading transactions:", error);
+    } finally {
+      setIsLoading(false);
+      setHasLoadedInitialData(true);
+    }
+  };
+
+  // Save transactions to AsyncStorage
+  const saveTransactions = async () => {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    } catch (error) {
+      console.log("Error saving transactions:", error);
+    }
+  };
+
   // Add a new transaction
   const addTransaction = (transaction) => {
-    setIsLoading(true);
     const newTransaction = {
       id: Date.now().toString(),
       date: new Date().toISOString(),
       ...transaction,
     };
     setTransactions((prev) => [newTransaction, ...prev]);
-    setTimeout(() => setIsLoading(false), 300);
   };
 
   // Delete a transaction
@@ -83,8 +121,13 @@ export const useTransactions = () => {
   };
 
   // Clear all transactions
-  const clearAllTransactions = () => {
+  const clearAllTransactions = async () => {
     setTransactions([]);
+    try {
+      await AsyncStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      console.log("Error clearing transactions:", error);
+    }
   };
 
   return {

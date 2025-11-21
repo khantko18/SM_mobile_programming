@@ -121,9 +121,9 @@ const TransactionForm = ({ categories, onSubmit, type, onTypeChange }) => {
           ]}
           value={description}
           onChangeText={setDescription}
-          placeholder={`E.g., ${
-            type === "income" ? "Monthly salary" : "Lunch at restaurant"
-          }`}
+          placeholder={
+            type === "income" ? t("placeholderIncome") : t("placeholderExpense")
+          }
           placeholderTextColor={theme.colors.textLight}
           multiline
         />

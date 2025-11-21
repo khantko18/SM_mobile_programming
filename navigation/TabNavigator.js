@@ -28,9 +28,9 @@ const TabNavigator = ({
         tabBarInactiveTintColor: theme.colors.textLight,
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
-          height: 90,
-          paddingBottom: 12,
-          paddingTop: 10,
+          height: 100,
+          paddingBottom: 8,
+          paddingTop: 20,
           elevation: 8,
           shadowColor: "#000",
           shadowOffset: { width: 0, height: -2 },
@@ -40,11 +40,11 @@ const TabNavigator = ({
         tabBarLabelStyle: {
           fontSize: 13,
           fontWeight: "600",
-          marginTop: 5,
-          marginBottom: 10,
+          marginTop: 2,
+          marginBottom: 5,
         },
         tabBarIconStyle: {
-          marginTop: 10,
+          marginTop: 5,
           marginBottom: 0,
         },
       }}
