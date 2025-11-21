@@ -1,0 +1,469 @@
+Money Tracker 앱 발표 자료
+모바일 프로그래밍 프로젝트
+================================================================================
+
+슬라이드 1: 프로젝트 소개
+================================================================================
+
+제목: Money Tracker - 일일 자금 관리 앱
+
+• 프로젝트 개요
+  - 누구나 쉽게 사용할 수 있는 가계부 앱
+  - React Native + Expo로 개발
+  - iOS, Android, Web 모두 지원
+
+• 개발 동기
+  - 복잡한 가계부 앱들이 많아 간단한 앱 필요
+  - 학생들도 쉽게 용돈 관리할 수 있도록
+
+
+================================================================================
+슬라이드 2: 주요 기능
+================================================================================
+
+1. 거래 기록
+   ✓ 수입/지출 추가 및 삭제
+   ✓ 카테고리별 분류 (음식, 교통, 쇼핑 등)
+   ✓ 실시간 잔액 계산
+
+2. 통계 및 분석
+   ✓ 카테고리별 지출 비율
+   ✓ 수입/지출 요약
+   ✓ 저축률 계산
+
+3. 사용자 맞춤 설정
+   ✓ 다크/라이트 모드
+   ✓ 3개 언어 지원 (영어, 한국어, 미얀마어)
+   ✓ 3개 통화 지원 (달러, 원화, 짯)
+
+4. 프라이버시
+   ✓ 잔액 숨김/보임 토글 기능
+
+
+================================================================================
+슬라이드 3: 기술 스택
+================================================================================
+
+[1] 프레임워크
+
+• React Native
+  - Facebook에서 개발한 크로스 플랫폼 프레임워크
+  - JavaScript로 작성하면 iOS, Android, Web 모두 실행
+  - 네이티브 성능과 사용자 경험 제공
+  - 코드 재사용률 높음 (한 번 작성으로 여러 플랫폼 지원)
+  - 선택 이유: 개발 시간 단축 및 유지보수 용이
+
+• Expo SDK 54
+  - React Native 개발을 쉽게 만들어주는 도구 모음
+  - 복잡한 네이티브 설정 없이 빠른 시작 가능
+  - 웹 브라우저에서 바로 테스트 (Expo Snack)
+  - OTA(Over-The-Air) 업데이트 지원
+  - 선택 이유: 빠른 프로토타이핑과 실시간 테스트
+
+
+[2] 주요 라이브러리
+
+• React Navigation (v7)
+  - 화면 전환 및 내비게이션 관리 라이브러리
+  - 3가지 네비게이터 사용:
+    → Tab Navigator: 하단 탭 바 (홈, 추가, 분석)
+    → Drawer Navigator: 측면 메뉴 (설정)
+    → Stack Navigator: 화면 스택 관리
+  - 부드러운 화면 전환 애니메이션
+  - 선택 이유: React Native에서 가장 널리 사용되는 표준
+
+• Context API
+  - React의 내장 전역 상태 관리 도구
+  - Props Drilling 문제 해결 (부모→자식으로 계속 전달 불필요)
+  - 앱 전체에서 테마, 언어, 통화 정보 공유
+  - 2개 Context 사용:
+    → ThemeContext: 다크/라이트 모드
+    → LanguageContext: 언어 및 통화 설정
+  - 선택 이유: 추가 라이브러리 없이 간단하고 효율적
+
+• React Hooks
+  - 함수형 컴포넌트에서 상태와 생명주기 관리
+  - 주요 사용 Hooks:
+    → useState: 컴포넌트 상태 관리 (거래 목록, 입력값 등)
+    → useContext: Context 값 읽기 (테마, 언어)
+    → useEffect: 부수 효과 처리 (데이터 로드, 구독 등)
+  - 코드가 간결하고 재사용성 높음
+  - 선택 이유: 모던 React 개발의 표준 방식
+
+
+[3] UI 라이브러리
+
+• React Native Vector Icons
+  - 3,000개 이상의 아이콘 제공
+  - MaterialCommunityIcons, Ionicons 등 다양한 아이콘 세트
+  - 프로젝트에서 사용한 아이콘:
+    → home, plus-circle, chart-line (탭 바)
+    → food, car, shopping-bag (카테고리)
+    → moon, translate, currency-usd (설정)
+  - 벡터 기반이라 확대해도 깨끗함
+  - 선택 이유: 다양한 아이콘으로 직관적인 UI 구현
+
+• Expo Linear Gradient
+  - 그라데이션 배경 효과 제공
+  - Summary 카드에 보라색 그라데이션 적용
+  - 시각적으로 세련되고 현대적인 디자인
+  - 프로젝트 사용 예:
+    → 잔액 카드: #8B5CF6 → #6D28D9 (보라색 계열)
+  - 선택 이유: 앱의 시각적 품질 향상
+
+
+[4] 추가 라이브러리
+
+• React Native Gesture Handler
+  - 터치 제스처 처리 (스와이프, 길게 누르기 등)
+  - Drawer 메뉴 스와이프 동작에 필수
+  - 네이티브 성능 제공
+
+[주요 라이브러리]
+• React Navigation - 화면 이동 (Tab, Drawer, Stack)
+• Context API - 전역 상태 관리
+• React Hooks - 상태 및 생명주기 관리
+
+[UI 라이브러리]
+• React Native Vector Icons - 아이콘
+• Expo Linear Gradient - 그라데이션 효과
+
+
+================================================================================
+슬라이드 4: 앱 아키텍처
+================================================================================
+
+[계층 구조]
+
+App.js (진입점)
+  │
+  ├─ Context Providers (전역 상태)
+  │   ├─ ThemeContext (테마 관리)
+  │   └─ LanguageContext (언어/통화 관리)
+  │
+  ├─ Navigation (화면 이동)
+  │   ├─ Drawer Navigator (설정 메뉴)
+  │   └─ Tab Navigator (홈, 추가, 분석)
+  │
+  └─ Screens (화면)
+      ├─ HomeScreen (거래 목록)
+      ├─ AddScreen (거래 추가)
+      └─ AnalyticsScreen (통계)
+
+[데이터 흐름]
+사용자 입력 → 검증 → State 업데이트 → 화면 자동 갱신
+
+
+================================================================================
+슬라이드 5: 프로젝트 구조
+================================================================================
+
+money-tracker-app/
+├── App.js                  # 앱 시작점
+├── contexts/               # 전역 상태
+│   ├── ThemeContext.js
+│   └── LanguageContext.js
+├── navigation/             # 화면 이동
+│   ├── TabNavigator.js
+│   └── MainStack.js
+├── screens/                # 메인 화면
+│   ├── HomeScreen.js
+│   ├── AddScreen.js
+│   └── AnalyticsScreen.js
+├── components/             # UI 컴포넌트
+│   ├── Header.js
+│   ├── Summary.js
+│   ├── TransactionList.js
+│   └── DrawerContent.js
+└── hooks/                  # 커스텀 훅
+    └── useTransactions.js
+
+
+================================================================================
+슬라이드 6: Context API - 전역 상태 관리
+================================================================================
+
+[ThemeContext.js - 상단 부분]
+• 라이트/다크 테마 색상 정의
+• toggleTheme() 함수로 테마 전환
+• 모든 화면에서 useTheme()으로 접근
+
+```javascript
+const [isDarkMode, setIsDarkMode] = useState(false);
+const toggleTheme = () => setIsDarkMode(!isDarkMode);
+const theme = isDarkMode ? darkTheme : lightTheme;
+```
+
+[LanguageContext.js - 중간 부분]
+• 3개 언어 번역 데이터 관리
+• 3개 통화 정보 관리
+• formatCurrency() - 금액 포맷팅
+• t() - 번역 함수
+
+```javascript
+const formatCurrency = (amount) => {
+  if (currency === "KRW") {
+    return `₩ ${Math.round(amount).toLocaleString()}`;
+  }
+  return `$ ${amount.toFixed(2)}`;
+};
+```
+
+[왜 Context를 사용했나?]
+→ 모든 화면에서 테마, 언어, 통화를 공유해야 하므로
+
+
+================================================================================
+슬라이드 7: 데이터 관리 - useTransactions Hook
+================================================================================
+
+[hooks/useTransactions.js - 전체]
+
+핵심 함수 3가지:
+
+1. addTransaction(transaction)
+   • 새 거래를 추가
+   • 고유 ID와 현재 시간 자동 생성
+   • 배열 맨 앞에 추가 (최신순)
+
+2. deleteTransaction(id)
+   • filter()로 해당 거래 제거
+   • 새 배열로 State 업데이트
+
+3. getSummary()
+   • 총 수입 계산 (filter + reduce)
+   • 총 지출 계산
+   • 잔액 = 수입 - 지출
+   • 저축률 = (잔액/수입) × 100
+
+```javascript
+const income = transactions
+  .filter(t => t.type === 'income')
+  .reduce((sum, t) => sum + t.amount, 0);
+```
+
+
+================================================================================
+슬라이드 8: 홈 화면 구성
+================================================================================
+
+[HomeScreen.js - 중간 부분]
+
+화면 구성:
+1. Header - 제목 + 메뉴 버튼
+2. Summary - 잔액 카드
+3. TransactionList - 거래 목록
+
+[Summary.js - 하단 부분]
+• 잔액 숨김 기능
+  - isBalanceVisible state로 관리
+  - 눈 아이콘 클릭 시 토글
+  - true면 금액 표시, false면 "••••••"
+
+```javascript
+const [isBalanceVisible, setIsBalanceVisible] = useState(true);
+
+{isBalanceVisible ? formatCurrency(balance) : "••••••"}
+```
+
+[TransactionList.js - 중간 부분]
+• 거래를 길게 누르면 삭제 확인창
+• 수입은 초록색, 지출은 빨간색으로 구분
+
+
+================================================================================
+슬라이드 9: 거래 추가 화면
+================================================================================
+
+[AddScreen.js + TransactionForm.js]
+
+사용자 입력 과정:
+1. 수입/지출 선택
+2. 카테고리 선택
+3. 금액 입력 (슬라이더 또는 직접 입력)
+4. 설명 입력 (선택사항)
+5. 저장 버튼 클릭
+
+[TransactionForm.js - handleSubmit 함수]
+입력 검증:
+```javascript
+if (amount <= 0) {
+  Alert.alert("Error", "Please enter a valid amount");
+  return;
+}
+if (!category) {
+  Alert.alert("Error", "Please select a category");
+  return;
+}
+```
+
+검증 통과 → addTransaction() 호출 → 홈 화면 자동 업데이트
+
+
+================================================================================
+슬라이드 10: 분석 화면
+================================================================================
+
+[AnalyticsScreen.js - 중간 부분]
+
+두 가지 분석 제공:
+
+1. 요약 통계
+   • 총 거래 수
+   • 현재 잔액
+   • 저축률
+
+2. 카테고리별 분석
+   • 지출 분석: getExpenseBreakdown()
+   • 수입 분석: getIncomeBreakdown()
+
+[핵심 알고리즘]
+```javascript
+// 1단계: 지출만 필터링
+const expenses = transactions.filter(t => t.type === 'expense');
+
+// 2단계: 카테고리별 합계
+expenses.forEach(t => {
+  breakdown[t.category] += t.amount;
+});
+
+// 3단계: 비율 계산
+percentage = (amount / totalExpense) × 100
+
+// 4단계: 금액 기준 내림차순 정렬
+```
+
+
+================================================================================
+슬라이드 11: Navigation 구현
+================================================================================
+
+[3단계 Navigation 구조]
+
+1단계: Drawer Navigator (MainStack.js)
+   • 옆에서 슬라이드로 나오는 설정 메뉴
+   • DrawerContent 컴포넌트 사용
+
+2단계: Tab Navigator (TabNavigator.js)
+   • 하단 3개 탭: 홈, 추가, 분석
+   • MaterialCommunityIcons로 아이콘 표시
+
+3단계: Stack Navigator
+   • 화면 스택 관리 (필요시 확장 가능)
+
+[TabNavigator.js - screenOptions 부분]
+• 활성 탭: 보라색
+• 비활성 탭: 회색
+• 탭 높이: 90px (텍스트가 잘리지 않도록)
+
+
+================================================================================
+슬라이드 12: 설정 메뉴 (Drawer)
+================================================================================
+
+[DrawerContent.js - 전체]
+
+6개 섹션:
+
+1. 통계 카드
+   • 거래 수, 현재 잔액 표시
+
+2. 외관 설정
+   • 다크/라이트 모드 토글 (Switch)
+
+3. 언어 설정
+   • 영어, 한국어, 미얀마어 버튼
+   • changeLanguage() 함수 호출
+
+4. 통화 설정
+   • USD, KRW, MMK 버튼
+   • changeCurrency() 함수 호출
+
+5. 앱 정보
+   • 버전, 사용 가이드
+
+6. 데이터 관리
+   • 모든 데이터 삭제 (확인 필요)
+
+
+================================================================================
+슬라이드 13: 주요 함수 정리
+================================================================================
+
+[1] formatCurrency(amount)
+   위치: LanguageContext.js
+   기능: 숫자를 통화 형식으로 변환
+   예시: 5000 → "$ 5,000.00" 또는 "₩ 5,000"
+
+[2] getSummary()
+   위치: useTransactions.js
+   기능: 수입, 지출, 잔액, 저축률 계산
+   반환: { income, expense, balance, savingsRate }
+
+[3] addTransaction(transaction)
+   위치: useTransactions.js
+   기능: 새 거래 추가
+   동작: ID 생성 → 배열에 추가 → State 업데이트
+
+[4] getExpenseBreakdown()
+   위치: AnalyticsScreen.js
+   기능: 카테고리별 지출 분석
+   반환: [{ category, amount, percentage }]
+
+[5] toggleTheme()
+   위치: ThemeContext.js
+   기능: 라이트/다크 모드 전환
+   동작: isDarkMode 반전 → 전체 앱 색상 변경
+
+
+================================================================================
+슬라이드 14: 개발 과정의 주요 이슈
+================================================================================
+
+[이슈 1] 라이브러리 버전 충돌
+• 문제: React Navigation과 Reanimated 버전 불일치
+• 해결: Expo SDK 54에 맞는 정확한 버전 사용
+
+[이슈 2] 웹에서 슬라이더 미작동
+• 문제: react-native-community/slider가 웹 미지원
+• 해결: Platform.OS로 플랫폼 구분, 웹에서는 슬라이더 숨김
+
+[이슈 3] Context 사용 오류
+• 문제: Provider 외부에서 useContext 호출
+• 해결: App.js에서 모든 Provider로 앱 감싸기
+
+[이슈 4] 파일명 대소문자
+• 문제: Expo Snack은 대소문자 구분
+• 해결: 폴더명 통일 (contexts, components)
+
+
+================================================================================
+슬라이드 15: 프로젝트 성과 및 결론
+================================================================================
+
+[완성 기능]
+✓ 수입/지출 기록 및 삭제
+✓ 실시간 통계 계산
+✓ 카테고리별 분석
+✓ 3개 언어 지원
+✓ 3개 통화 지원
+✓ 다크/라이트 모드
+✓ 잔액 프라이버시 기능
+✓ 크로스 플랫폼 지원
+
+[배운 점]
+• Context API를 활용한 효율적인 상태 관리
+• React Navigation의 복합 구조 이해
+• 크로스 플랫폼 개발의 장단점
+• 컴포넌트 재사용의 중요성
+
+[향후 계획]
+• AsyncStorage로 데이터 영구 저장
+• 차트 라이브러리로 시각화 개선
+• 예산 설정 및 알림 기능
+• Firebase 백엔드 연동
+
+감사합니다!
+
+================================================================================
+
